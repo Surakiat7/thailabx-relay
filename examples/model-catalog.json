@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "mode": "demo",
+  "models": [
+    {
+      "id": "claude",
+      "name": "Claude",
+      "provider": "Anthropic",
+      "capabilities": [
+        "text.generate"
+      ],
+      "category": "Writing",
+      "enabled": true
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "provider": "OpenAI",
+      "capabilities": [
+        "code.generate"
+      ],
+      "category": "Coding",
+      "enabled": true
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "provider": "Anthropic",
+      "capabilities": [
+        "code.review"
+      ],
+      "category": "Review",
+      "enabled": true
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "provider": "Google",
+      "capabilities": [
+        "research.collect"
+      ],
+      "category": "Research",
+      "enabled": true
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "provider": "Perplexity",
+      "capabilities": [
+        "research.collect"
+      ],
+      "category": "Research",
+      "enabled": true
+    },
+    {
+      "id": "frame",
+      "name": "Frame",
+      "provider": "Studio",
+      "capabilities": [
+        "image.generate"
+      ],
+      "category": "Images",
+      "enabled": true
+    },
+    {
+      "id": "narrator",
+      "name": "Narrator",
+      "provider": "Studio",
+      "capabilities": [
+        "speech.synthesize"
+      ],
+      "category": "Voice",
+      "enabled": true
+    },
+    {
+      "id": "motion",
+      "name": "Motion",
+      "provider": "Studio",
+      "capabilities": [
+        "video.generate"
+      ],
+      "category": "Video",
+      "enabled": true
+    },
+    {
+      "id": "soundtrack",
+      "name": "Soundtrack",
+      "provider": "Studio",
+      "capabilities": [
+        "music.generate"
+      ],
+      "category": "Music",
+      "enabled": true
+    },
+    {
+      "id": "transcript",
+      "name": "Transcript",
+      "provider": "Studio",
+      "capabilities": [
+        "audio.transcribe"
+      ],
+      "category": "Transcription",
+      "enabled": true
+    },
+    {
+      "id": "translator",
+      "name": "Translator",
+      "provider": "Studio",
+      "capabilities": [
+        "text.translate"
+      ],
+      "category": "Translation",
+      "enabled": true
+    }
+  ]
+}

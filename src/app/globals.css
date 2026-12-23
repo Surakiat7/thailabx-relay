@@ -1,0 +1,131 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* One semantic palette. Components use these names, never raw colours. */
+:root {
+  --radius: 0.5rem;
+  --background: #ffffff;
+  --canvas: #f8f9fc;
+  --foreground: #191f2d;
+  --card: #ffffff;
+  --card-foreground: #191f2d;
+  --popover: #ffffff;
+  --popover-foreground: #191f2d;
+  --primary: #315cf6;
+  --primary-foreground: #ffffff;
+  --secondary: #eef1f7;
+  --secondary-foreground: #191f2d;
+  --muted: #f3f5f9;
+  --muted-foreground: #5d677a;
+  --accent: #edf1fe;
+  --accent-foreground: #1d3fbe;
+  --destructive: #c22f3d;
+  --success: #0b7a57;
+  --success-soft: #e4f6ef;
+  --warning: #935a00;
+  --warning-soft: #fdf2dc;
+  --danger-soft: #fdebec;
+  --border: #e3e7ee;
+  --input: #cfd6e2;
+  --ring: #315cf6;
+  --chart-1: #315cf6;
+  --chart-2: #059787;
+  --chart-3: #8b50e2;
+  --chart-4: #d97755;
+  --chart-5: #14949d;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #414a5c;
+  --sidebar-primary: #315cf6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #edf1fe;
+  --sidebar-accent-foreground: #1d3fbe;
+  --sidebar-border: #e3e7ee;
+  --sidebar-ring: #315cf6;
+  --shadow-panel: 0 1px 2px rgb(25 31 45 / 4%), 0 4px 14px rgb(25 31 45 / 3%);
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', 'Noto Sans Thai Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-panel: 14px;
+  --shadow-panel: var(--shadow-panel);
+  --color-background: var(--background);
+  --color-canvas: var(--canvas);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger-soft: var(--danger-soft);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --animate-dash: dash 1.2s linear infinite;
+  --breakpoint-shell: 820px;
+  --breakpoint-wide: 1091px;
+  --breakpoint-cards: 681px;
+
+  @keyframes dash {
+    to {
+      stroke-dashoffset: -16;
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-canvas font-sans text-sm text-foreground antialiased;
+  }
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+  :where(a, button, summary, [tabindex]):focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

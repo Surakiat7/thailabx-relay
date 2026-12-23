@@ -1,0 +1,19 @@
+# Supplied files stay byte-identical
+public/
+docs/thailabx-relay-full-prompt-v4.md
+docs/environment.th.md
+examples/
+AGENTS.md
+START-HERE.md
+scripts/check-kit.mjs
+.env*
+
+# Generated
+src/components/ui/
+src/hooks/use-mobile.ts
+pnpm-lock.yaml
+next-env.d.ts
+.next/
+coverage/
+playwright-report/
+test-results/

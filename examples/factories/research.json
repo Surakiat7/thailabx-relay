@@ -1,0 +1,96 @@
+{
+  "blueprintVersion": 1,
+  "id": "research",
+  "title": "Research Factory",
+  "accent": "#059787",
+  "mode": "demo",
+  "brief": "How do urban bike lanes affect local shops?",
+  "coverBand": 2,
+  "gridColumns": 12,
+  "widgets": [
+    {
+      "id": "project-brief",
+      "kind": "project-brief",
+      "desktopSpan": 7
+    },
+    {
+      "id": "sources",
+      "kind": "sources",
+      "desktopSpan": 5
+    },
+    {
+      "id": "workflow",
+      "kind": "workflow",
+      "desktopSpan": 7
+    },
+    {
+      "id": "notes",
+      "kind": "notes",
+      "desktopSpan": 5
+    }
+  ],
+  "stages": [
+    {
+      "id": "sources",
+      "label": "Gather sources",
+      "kind": "mcp",
+      "operation": "Knowledge.list_sources",
+      "dependsOn": []
+    },
+    {
+      "id": "research",
+      "label": "Research",
+      "kind": "model",
+      "operation": "research.collect",
+      "dependsOn": [
+        "sources"
+      ],
+      "modelId": "gemini"
+    },
+    {
+      "id": "summary",
+      "label": "Summarize",
+      "kind": "model",
+      "operation": "text.generate",
+      "dependsOn": [
+        "research"
+      ],
+      "modelId": "claude"
+    },
+    {
+      "id": "review",
+      "label": "Approve report",
+      "kind": "approval",
+      "operation": "review-report",
+      "dependsOn": [
+        "summary"
+      ]
+    },
+    {
+      "id": "report",
+      "label": "Write report",
+      "kind": "output",
+      "operation": "report-draft",
+      "dependsOn": [
+        "review"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-1",
+      "title": "City planning survey",
+      "fictional": true
+    },
+    {
+      "id": "src-2",
+      "title": "Mobility research",
+      "fictional": true
+    },
+    {
+      "id": "src-3",
+      "title": "Local retail report",
+      "fictional": true
+    }
+  ]
+}

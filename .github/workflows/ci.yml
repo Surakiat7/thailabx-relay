@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check:kit
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm format:check
+      - run: pnpm test
+      # Obvious fakes. A browser test checks that they never reach the client.
+      - run: pnpm build
+        env:
+          EMAIL_MODE: preview
+          RESEND_API_KEY: dummy-resend-key-for-leak-test
+          NOTIFICATION_TO: dummy-recipient@example.test
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e

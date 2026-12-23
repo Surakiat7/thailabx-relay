@@ -1,0 +1,137 @@
+{
+  "blueprintVersion": 1,
+  "id": "video",
+  "title": "Video Content Factory",
+  "accent": "#8B50E2",
+  "mode": "demo",
+  "brief": "What if Bangkok had no cars for one day?",
+  "coverBand": 1,
+  "gridColumns": 12,
+  "widgets": [
+    {
+      "id": "storyboard",
+      "kind": "storyboard",
+      "desktopSpan": 8
+    },
+    {
+      "id": "video-preview",
+      "kind": "video-preview",
+      "desktopSpan": 4
+    },
+    {
+      "id": "timeline",
+      "kind": "timeline",
+      "desktopSpan": 8
+    },
+    {
+      "id": "voice-track",
+      "kind": "voice-track",
+      "desktopSpan": 4
+    }
+  ],
+  "stages": [
+    {
+      "id": "script",
+      "label": "Draft script",
+      "kind": "model",
+      "operation": "text.generate",
+      "dependsOn": [],
+      "modelId": "claude"
+    },
+    {
+      "id": "approve-script",
+      "label": "Approve script",
+      "kind": "approval",
+      "operation": "review-script",
+      "dependsOn": [
+        "script"
+      ]
+    },
+    {
+      "id": "storyboard",
+      "label": "Storyboard",
+      "kind": "model",
+      "operation": "image.generate",
+      "dependsOn": [
+        "approve-script"
+      ],
+      "modelId": "frame"
+    },
+    {
+      "id": "voice",
+      "label": "Narration",
+      "kind": "model",
+      "operation": "speech.synthesize",
+      "dependsOn": [
+        "approve-script"
+      ],
+      "modelId": "narrator"
+    },
+    {
+      "id": "clips",
+      "label": "Create clips",
+      "kind": "model",
+      "operation": "video.generate",
+      "dependsOn": [
+        "storyboard"
+      ],
+      "modelId": "motion"
+    },
+    {
+      "id": "assemble",
+      "label": "Edit timeline",
+      "kind": "manual",
+      "operation": "assemble-timeline",
+      "dependsOn": [
+        "clips",
+        "voice"
+      ]
+    },
+    {
+      "id": "approve-video",
+      "label": "Final review",
+      "kind": "approval",
+      "operation": "review-video",
+      "dependsOn": [
+        "assemble"
+      ]
+    },
+    {
+      "id": "draft",
+      "label": "Save video draft",
+      "kind": "mcp",
+      "operation": "Publishing.create_draft",
+      "dependsOn": [
+        "approve-video"
+      ]
+    }
+  ],
+  "aspectRatio": "9:16",
+  "durationSec": 20,
+  "scenes": [
+    {
+      "startSec": 0,
+      "endSec": 4,
+      "caption": "ถ้ากรุงเทพฯ ไม่มีรถยนต์สักวัน จะเกิดอะไรขึ้น?",
+      "id": "scene-1",
+      "spriteColumn": 0,
+      "title": "City at sunrise"
+    },
+    {
+      "startSec": 4,
+      "endSec": 11,
+      "caption": "ลองนึกภาพถนนที่เต็มไปด้วยคนเดินและจักรยาน",
+      "id": "scene-2",
+      "spriteColumn": 1,
+      "title": "Bikes on the move"
+    },
+    {
+      "startSec": 11,
+      "endSec": 20,
+      "caption": "ถ้าเลือกได้ คุณอยากให้ถนนเส้นไหนเป็นทางเดินก่อน?",
+      "id": "scene-3",
+      "spriteColumn": 2,
+      "title": "A riverside evening"
+    }
+  ]
+}

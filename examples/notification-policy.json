@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "mode": "preview",
+  "timezone": "Asia/Bangkok",
+  "events": [
+    {"type":"run.failed","email":true,"target":"trace","label":"Run failed"},
+    {"type":"approval.requested","email":true,"target":"approval","label":"Approval needed"},
+    {"type":"usage.threshold","email":true,"target":"account","label":"Usage threshold reached","thresholds":[80,100]},
+    {"type":"mcp.disconnected","email":true,"target":"server","label":"MCP server disconnected"},
+    {"type":"run.succeeded","email":false,"target":"output","label":"Output ready"}
+  ]
+}

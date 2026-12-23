@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "mode": "demo",
+  "servers": [
+    {
+      "id": "repository",
+      "name": "Repository",
+      "transport": "mock",
+      "tools": [
+        {
+          "id": "Repository.read_issue",
+          "requiresReview": false
+        },
+        {
+          "id": "Repository.check_patch",
+          "requiresReview": false
+        }
+      ],
+      "resources": [
+        "Repository sample index"
+      ],
+      "prompts": [
+        "Summarize the sample repository for a reviewer"
+      ]
+    },
+    {
+      "id": "design",
+      "name": "Design",
+      "transport": "mock",
+      "tools": [
+        {
+          "id": "Design.read_component",
+          "requiresReview": false
+        },
+        {
+          "id": "Design.read_palette",
+          "requiresReview": false
+        }
+      ],
+      "resources": [
+        "Design sample index"
+      ],
+      "prompts": [
+        "Summarize the sample design for a reviewer"
+      ]
+    },
+    {
+      "id": "media-library",
+      "name": "Media library",
+      "transport": "mock",
+      "tools": [
+        {
+          "id": "Media library.list_assets",
+          "requiresReview": false
+        },
+        {
+          "id": "Media library.read_scene",
+          "requiresReview": false
+        }
+      ],
+      "resources": [
+        "Media library sample index"
+      ],
+      "prompts": [
+        "Summarize the sample media library for a reviewer"
+      ]
+    },
+    {
+      "id": "publishing",
+      "name": "Publishing",
+      "transport": "mock",
+      "tools": [
+        {
+          "id": "Publishing.create_draft",
+          "requiresReview": true
+        }
+      ],
+      "resources": [
+        "Publishing sample index"
+      ],
+      "prompts": [
+        "Summarize the sample publishing for a reviewer"
+      ]
+    },
+    {
+      "id": "knowledge",
+      "name": "Knowledge",
+      "transport": "mock",
+      "tools": [
+        {
+          "id": "Knowledge.read_note",
+          "requiresReview": false
+        },
+        {
+          "id": "Knowledge.list_sources",
+          "requiresReview": false
+        }
+      ],
+      "resources": [
+        "Knowledge sample index"
+      ],
+      "prompts": [
+        "Summarize the sample knowledge for a reviewer"
+      ]
+    }
+  ]
+}

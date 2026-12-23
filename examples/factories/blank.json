@@ -1,0 +1,23 @@
+{
+  "blueprintVersion": 1,
+  "id": "blank",
+  "title": "Blank",
+  "accent": "#61718E",
+  "mode": "demo",
+  "brief": "",
+  "coverBand": null,
+  "gridColumns": 12,
+  "widgets": [
+    {
+      "id": "project-brief",
+      "kind": "project-brief",
+      "desktopSpan": 6
+    },
+    {
+      "id": "notes",
+      "kind": "notes",
+      "desktopSpan": 6
+    }
+  ],
+  "stages": []
+}

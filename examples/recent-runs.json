@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "mode": "demo",
+  "runs": [
+    {
+      "id": "run-1",
+      "factoryId": "coding",
+      "title": "Fix duplicate sign-in redirect",
+      "state": "running",
+      "completedStages": 4,
+      "minutesAgo": 2
+    },
+    {
+      "id": "run-2",
+      "factoryId": "video",
+      "title": "Bangkok without cars",
+      "state": "awaiting-approval",
+      "completedStages": 6,
+      "minutesAgo": 12
+    },
+    {
+      "id": "run-3",
+      "factoryId": "research",
+      "title": "Urban mobility trends",
+      "state": "succeeded",
+      "completedStages": 5,
+      "minutesAgo": 24
+    },
+    {
+      "id": "run-4",
+      "factoryId": "coding",
+      "title": "Review workspace permissions",
+      "state": "succeeded",
+      "completedStages": 7,
+      "minutesAgo": 52
+    }
+  ]
+}

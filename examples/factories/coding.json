@@ -1,0 +1,104 @@
+{
+  "blueprintVersion": 1,
+  "id": "coding",
+  "title": "Coding Factory",
+  "accent": "#3261ED",
+  "mode": "demo",
+  "brief": "Fix the duplicate sign-in redirect",
+  "coverBand": 0,
+  "gridColumns": 12,
+  "widgets": [
+    {
+      "id": "task-queue",
+      "kind": "task-queue",
+      "desktopSpan": 4
+    },
+    {
+      "id": "code-changes",
+      "kind": "code-changes",
+      "desktopSpan": 8
+    },
+    {
+      "id": "test-results",
+      "kind": "test-results",
+      "desktopSpan": 4
+    },
+    {
+      "id": "workflow",
+      "kind": "workflow",
+      "desktopSpan": 8
+    }
+  ],
+  "stages": [
+    {
+      "id": "issue",
+      "label": "Read issue",
+      "kind": "mcp",
+      "operation": "Repository.read_issue",
+      "dependsOn": []
+    },
+    {
+      "id": "plan",
+      "label": "Plan",
+      "kind": "model",
+      "operation": "text.generate",
+      "dependsOn": [
+        "issue"
+      ],
+      "modelId": "claude"
+    },
+    {
+      "id": "patch",
+      "label": "Write patch",
+      "kind": "model",
+      "operation": "code.generate",
+      "dependsOn": [
+        "plan"
+      ],
+      "modelId": "codex"
+    },
+    {
+      "id": "tests",
+      "label": "Test patch",
+      "kind": "mcp",
+      "operation": "Repository.check_patch",
+      "dependsOn": [
+        "patch"
+      ]
+    },
+    {
+      "id": "review",
+      "label": "Code review",
+      "kind": "model",
+      "operation": "code.review",
+      "dependsOn": [
+        "patch"
+      ],
+      "modelId": "claude-code"
+    },
+    {
+      "id": "approve",
+      "label": "Approve patch",
+      "kind": "approval",
+      "operation": "review-change",
+      "dependsOn": [
+        "tests",
+        "review"
+      ]
+    },
+    {
+      "id": "draft",
+      "label": "Draft pull request",
+      "kind": "output",
+      "operation": "pull-request-draft",
+      "dependsOn": [
+        "approve"
+      ]
+    }
+  ],
+  "sampleTasks": [
+    "Fix the duplicate sign-in redirect",
+    "Review workspace permissions",
+    "Update account labels"
+  ]
+}
