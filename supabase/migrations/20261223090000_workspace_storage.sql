@@ -6,6 +6,7 @@ create schema if not exists private;
 create table private.allowed_members (
   email text primary key check (email = lower(email))
 );
+alter table private.allowed_members enable row level security;
 revoke all on private.allowed_members from public, anon, authenticated;
 
 create function private.is_member() returns boolean
