@@ -8,10 +8,12 @@
 | Supabase Auth | เปิด Google แล้ว | ตั้ง Site URL และ redirect URL แล้ว                                                              |
 | Google OAuth  | สร้างแล้ว        | โปรเจกต์ `thailabx-relay` client `Relay Web Client` แบบ External สถานะ Testing ไม่ได้เปิด billing |
 | Resend        | โดเมนยืนยันแล้ว   | `notify.thailabx.com` ภูมิภาค Tokyo ยังไม่มี API key                                               |
-| Hostinger DNS | เพิ่มระเบียนแล้ว   | 3 รายการสำหรับ Resend ระเบียนเดิมไม่ถูกแก้                                                          |
+| Hostinger DNS | เพิ่มระเบียนแล้ว   | 3 รายการสำหรับ Resend และ 1 รายการสำหรับ Vercel ระเบียนเดิมไม่ถูกแก้                                 |
+| Vercel        | ออนไลน์แล้ว      | โปรเจกต์ `thailabx-relay` แผน Hobby โหมดเดโม ไม่มีตัวแปรสภาพแวดล้อม                                |
 
 ## URL ที่ตั้งไว้
 
+- เว็บไซต์: <https://relay.thailabx.com>
 - Site URL: `http://localhost:3000`
 - Redirect: `http://localhost:3000/auth/callback`
 - Redirect: `https://relay.thailabx.com/auth/callback`
@@ -19,11 +21,16 @@
 
 ## ระเบียน DNS
 
-| ชนิด   | ชื่อ                         | ค่า                           |
-| ----- | -------------------------- | ---------------------------- |
-| TXT   | `resend._domainkey.notify` | กุญแจ DKIM จากหน้า Resend      |
-| CNAME | `rsend.notify`             | `rsend-apne1.forge.rmta.net` |
-| CNAME | `send.notify`              | `send.forge.rmta.net`        |
+| ชนิด   | ชื่อ                         | ค่า                                    |
+| ----- | -------------------------- | ------------------------------------- |
+| TXT   | `resend._domainkey.notify` | กุญแจ DKIM จากหน้า Resend               |
+| CNAME | `rsend.notify`             | `rsend-apne1.forge.rmta.net`          |
+| CNAME | `send.notify`              | `send.forge.rmta.net`                 |
+| CNAME | `relay`                    | `79826d9ab0575931.vercel-dns-017.com` |
+
+## การ deploy
+
+ทุกครั้งที่ push ขึ้น `main` Vercel จะ build และอัปเดตเว็บไซต์ให้เอง branch อื่นจะได้ลิงก์ตัวอย่างแยก
 
 ## สิ่งที่ต้องทำต่อ
 

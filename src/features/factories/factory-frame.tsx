@@ -153,7 +153,7 @@ function Frame({ factory, children }: { factory: FactoryInstance; children: Reac
                     href={href}
                     aria-current={current ? 'page' : undefined}
                     className={cn(
-                      '-mb-px block border-b-2 border-transparent px-3 py-2.5 max-cards:px-2 text-muted-foreground hover:text-foreground',
+                      'block border-b-2 border-transparent px-3 py-2.5 max-cards:px-2 text-muted-foreground hover:text-foreground',
                       current && 'border-primary font-medium text-foreground',
                     )}
                   >
