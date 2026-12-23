@@ -2,7 +2,7 @@
 
 import { ArrowRightLeftIcon, PlusIcon } from 'lucide-react'
 import Link from 'next/link'
-import { PageHeader, Panel } from '@/components/shared/page'
+import { EmptyState, PageHeader, Panel } from '@/components/shared/page'
 import { Button } from '@/components/ui/button'
 import { routes } from '@/config/routes'
 import { originLabel } from '@/domain/handoff'
@@ -49,7 +49,18 @@ export function OverviewView() {
             Manage accounts
           </Link>
         </div>
-        <AccountCards onPick={pick} />
+        {state.profiles.length > 0 ? (
+          <AccountCards onPick={pick} />
+        ) : (
+          <Panel>
+            <EmptyState
+              title="No accounts yet"
+              action={<Button onClick={() => add()}>Add your first account</Button>}
+            >
+              Add the AI accounts you use, so work can be labelled and handed over.
+            </EmptyState>
+          </Panel>
+        )}
       </section>
       <div className="grid gap-5 wide:grid-cols-[1.88fr_1fr]">
         <Panel
@@ -68,6 +79,9 @@ export function OverviewView() {
           action={viewAll(routes.artifacts(), 'View all artifacts')}
           bodyClassName="p-0"
         >
+          {selectItems(state, 'artifact').length === 0 && (
+            <EmptyState title="No artifacts yet">Saved work appears here.</EmptyState>
+          )}
           <ul aria-label="Recent artifacts" className="divide-y">
             {selectItems(state, 'artifact')
               .slice(0, 5)
@@ -98,7 +112,11 @@ export function OverviewView() {
         action={viewAll(routes.traces(), 'View all traces')}
         bodyClassName="p-0"
       >
-        <TraceTable traces={selectTraces(state).slice(0, 4)} />
+        {state.traces.length > 0 ? (
+          <TraceTable traces={selectTraces(state).slice(0, 4)} />
+        ) : (
+          <EmptyState title="No traces yet">Run a factory to create one.</EmptyState>
+        )}
       </Panel>
       {dialogs}
     </>

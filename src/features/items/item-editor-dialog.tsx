@@ -29,7 +29,7 @@ export function ItemEditorDialog({
   item?: WorkspaceItem
   onClose: (savedId?: string) => void
 }) {
-  const { state, run } = useWorkspace()
+  const { state, run, isDemo } = useWorkspace()
   const { noun } = libraries[kind]
   const [title, setTitle] = useState(item?.title ?? '')
   const [type, setType] = useState<ItemContent['type']>(item?.content.type ?? 'text')
@@ -70,7 +70,9 @@ export function ItemEditorDialog({
         <form onSubmit={submit} className="grid min-w-0 gap-4">
           <DialogHeader>
             <DialogTitle>{item ? `Edit ${noun}` : `New ${noun}`}</DialogTitle>
-            <DialogDescription>Kept in this browser tab until you refresh.</DialogDescription>
+            <DialogDescription>
+              {isDemo ? 'Kept in this browser tab until you refresh.' : 'Saved to your workspace.'}
+            </DialogDescription>
           </DialogHeader>
           <TextField
             label="Title"

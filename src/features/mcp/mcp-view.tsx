@@ -17,7 +17,7 @@ import { useCommand, useWorkspace } from '@/state/workspace-provider'
 const count = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`
 
 function ServerDetail({ server }: { server: McpServer }) {
-  const { state, now, skipAhead } = useWorkspace()
+  const { state, now, skipAhead, isDemo } = useWorkspace()
   const command = useCommand()
   const uses = state.factories
     .filter((f) => !f.archived)
@@ -88,7 +88,7 @@ function ServerDetail({ server }: { server: McpServer }) {
               {server.outageAnnounced
                 ? 'This outage is in your notifications.'
                 : 'You will be notified after 60 seconds offline.'}{' '}
-              {!server.outageAnnounced && (
+              {isDemo && !server.outageAnnounced && (
                 <button
                   type="button"
                   className="font-medium underline"

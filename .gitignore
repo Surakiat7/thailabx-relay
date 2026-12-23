@@ -1,9 +1,11 @@
 node_modules/
 .next/
+.next-live/
 out/
 coverage/
 playwright-report/
 test-results/
+test-results-live/
 *.tsbuildinfo
 .env*
 !.env.example

@@ -36,19 +36,22 @@ export function useFactory(factoryId: string) {
 
 export function FactoryFrame({ factoryId, children }: { factoryId: string; children: ReactNode }) {
   const factory = useFactory(factoryId)
+  const { isDemo } = useWorkspace()
   if (!factory) {
     return (
       <Panel>
         <h1 className="sr-only">Factory not found</h1>
         <EmptyState
-          title="This factory is not in the current session"
+          title="Factory not found"
           action={
             <Button asChild>
               <Link href={routes.factories}>Open the gallery</Link>
             </Button>
           }
         >
-          Refreshing the page starts a new demo and removes factories you made.
+          {isDemo
+            ? 'Refreshing the page starts a new demo and removes factories you made.'
+            : 'It may have been removed, or the address is old.'}
         </EmptyState>
       </Panel>
     )

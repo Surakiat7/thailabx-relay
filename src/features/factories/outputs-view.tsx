@@ -77,7 +77,7 @@ export function OutputsView({ factory }: { factory: FactoryInstance }) {
   )
   return (
     <>
-      {id && !open && <Notice tone="warning">That output is not in this demo session.</Notice>}
+      {id && !open && <Notice tone="warning">That output was not found.</Notice>}
       {open && <OutputDetail key={open.id} output={open} />}
       {outputs.length > 0 && (
         <SearchField

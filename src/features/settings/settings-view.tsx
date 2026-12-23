@@ -10,9 +10,9 @@ import { routes } from '@/config/routes'
 import { useWorkspace } from '@/state/workspace-provider'
 
 export function SettingsView() {
-  const { reset } = useWorkspace()
+  const { reset, account } = useWorkspace()
   const router = useRouter()
-  const rows = [
+  const notifications = [
     {
       title: 'Notifications',
       text: 'Choose events and preview emails.',
@@ -22,6 +22,8 @@ export function SettingsView() {
         </Button>
       ),
     },
+  ]
+  const demo = [
     {
       title: 'Google sign-in preview',
       text: 'A simulation. It does not contact Google.',
@@ -49,6 +51,22 @@ export function SettingsView() {
       ),
     },
   ]
+  const rows = account
+    ? [
+        ...notifications,
+        {
+          title: 'Account',
+          text: `Signed in as ${account.email}.`,
+          action: (
+            <form action="/auth/signout" method="post">
+              <Button type="submit" variant="outline">
+                Sign out
+              </Button>
+            </form>
+          ),
+        },
+      ]
+    : [...notifications, ...demo]
   return (
     <>
       <PageHeader title="Settings" />

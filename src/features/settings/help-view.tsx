@@ -1,6 +1,9 @@
+'use client'
+
 import Link from 'next/link'
 import { PageHeader, Panel } from '@/components/shared/page'
 import { routes } from '@/config/routes'
+import { useWorkspace } from '@/state/workspace-provider'
 
 const guides = [
   {
@@ -38,6 +41,7 @@ const guides = [
 ]
 
 export function HelpView() {
+  const { isDemo } = useWorkspace()
   return (
     <>
       <PageHeader title="Help & guides" description="เริ่มใช้งาน Relay ในโหมดสาธิต" />
@@ -60,8 +64,10 @@ export function HelpView() {
       </div>
       <Panel title="สิ่งที่เป็นการจำลอง">
         <p lang="th" className="leading-relaxed">
-          โมเดล เครื่องมือ MCP วิดีโอ เสียง อีเมล และการเข้าสู่ระบบ Google เป็นการจำลองทั้งหมด
-          ไม่มีข้อมูลออกจากเบราว์เซอร์ และข้อมูลจะกลับเป็นค่าเริ่มต้นเมื่อรีเฟรชหน้า
+          โมเดล เครื่องมือ MCP วิดีโอ เสียง และอีเมล เป็นการจำลองทั้งหมด{' '}
+          {isDemo
+            ? 'การเข้าสู่ระบบก็เป็นการจำลอง ข้อมูลไม่ออกจากเบราว์เซอร์ และจะกลับเป็นค่าเริ่มต้นเมื่อรีเฟรชหน้า'
+            : 'ส่วนการเข้าสู่ระบบและข้อมูลที่คุณเพิ่มเป็นของจริง และบันทึกไว้ใน workspace ส่วนตัวของคุณ'}
         </p>
       </Panel>
     </>

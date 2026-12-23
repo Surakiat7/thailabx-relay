@@ -209,7 +209,7 @@ test('builds, runs, copies, exports and imports Market Research Lab', async ({ p
   await expect(page.getByRole('button', { name: 'I reviewed these' })).toBeVisible()
   await openFactory(page, 'Coding Factory')
   await tab(page, 'Settings').click()
-  await page.getByRole('button', { name: 'Duplicate' }).click()
+  await page.getByRole('button', { name: 'Duplicate', exact: true }).click()
   await expect(page.getByRole('heading', { level: 1, name: 'Coding Factory copy' })).toBeVisible()
   for (const permission of await page.getByRole('switch').all())
     await expect(permission).not.toBeChecked()

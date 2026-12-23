@@ -9,7 +9,7 @@ export const PRERENDER_TIME = Date.UTC(2026, 0, 15, 3, 0, 0)
 
 export type StoreSnapshot = { state: WorkspaceState; now: number }
 
-/** One in-memory store per page load. Refreshing the page starts a new demo. */
+/** One store per page load. A demo starts from samples; a signed-in workspace starts from saved work. */
 export class WorkspaceStore {
   private snapshot: StoreSnapshot
   private clock: () => number = () => PRERENDER_TIME
@@ -17,8 +17,11 @@ export class WorkspaceStore {
   private started = false
   private readonly listeners = new Set<() => void>()
 
-  constructor(private readonly emailMode: 'preview' | 'off') {
-    this.snapshot = this.seed(PRERENDER_TIME)
+  constructor(
+    private readonly emailMode: 'preview' | 'off',
+    private readonly opened: StoreSnapshot | null = null,
+  ) {
+    this.snapshot = opened ?? this.seed(PRERENDER_TIME)
   }
 
   private seed(at: number): StoreSnapshot {
@@ -43,7 +46,8 @@ export class WorkspaceStore {
     if (this.started) return
     this.started = true
     this.clock = clock
-    this.publish(this.seed(this.time()))
+    if (this.opened) this.refreshTime()
+    else this.publish(this.seed(this.time()))
   }
 
   run = (command: WorkspaceCommand): Result<string> => {
@@ -66,5 +70,8 @@ export class WorkspaceStore {
     this.run({ type: 'clock.tick' })
   }
 
-  reset = () => this.publish(this.seed(this.time()))
+  /** Demo only. Saved work is never replaced by samples. */
+  reset = () => {
+    if (!this.opened) this.publish(this.seed(this.time()))
+  }
 }

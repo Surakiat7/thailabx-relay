@@ -10,7 +10,7 @@ export default function WorkspaceError({ reset }: { reset: () => void }) {
         title="This page could not be shown"
         action={<Button onClick={reset}>Try again</Button>}
       >
-        Your demo data is still in memory.
+        Your work is still open in this tab.
       </EmptyState>
     </Panel>
   )

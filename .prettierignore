@@ -17,3 +17,5 @@ next-env.d.ts
 coverage/
 playwright-report/
 test-results/
+.next-live
+test-results-live

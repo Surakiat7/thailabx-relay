@@ -17,6 +17,8 @@ const contentSecurityPolicy = [
 ].join('; ')
 
 const nextConfig: NextConfig = {
+  // The signed-in browser tests build beside the demo build instead of over it.
+  distDir: process.env.RELAY_DIST_DIR || '.next',
   poweredByHeader: false,
   devIndicators: false,
   turbopack: { root: import.meta.dirname },

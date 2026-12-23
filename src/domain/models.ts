@@ -430,7 +430,7 @@ export type NotificationPreferences = {
 export type Workspace = {
   id: string
   name: string
-  demo: true
+  demo: boolean
   activeProfileByProvider: Record<string, string>
 }
 

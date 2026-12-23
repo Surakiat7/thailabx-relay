@@ -22,7 +22,8 @@ import { isCurrent, navigation, type NavItem } from './navigation'
 type Props = { collapsed?: boolean; onToggle?: () => void; onNavigate?: () => void }
 
 export function SidebarContent({ collapsed = false, onToggle, onNavigate }: Props) {
-  const { state } = useWorkspace()
+  const { state, account } = useWorkspace()
+  const person = account?.name ?? 'JJ'
   const pathname = usePathname()
   const suggestions = selectRecommendations(state).length
 
@@ -103,7 +104,7 @@ export function SidebarContent({ collapsed = false, onToggle, onNavigate }: Prop
             {state.workspace.name} <CheckIcon aria-hidden className="size-4 text-primary" />
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
-            The demo has one workspace. It holds all of your factories.
+            You have one workspace. It holds all of your factories.
           </p>
         </PopoverContent>
       </Popover>
@@ -141,12 +142,14 @@ export function SidebarContent({ collapsed = false, onToggle, onNavigate }: Prop
             aria-hidden
             className="grid size-8 shrink-0 place-items-center rounded-full bg-accent text-xs font-semibold text-accent-foreground"
           >
-            JJ
+            {account ? person.slice(0, 1).toUpperCase() : person}
           </span>
           {!collapsed && (
-            <span className="leading-tight">
-              <span className="block font-medium">JJ</span>
-              <span className="block text-xs text-muted-foreground">Demo mode</span>
+            <span className="min-w-0 leading-tight">
+              <span className="block truncate font-medium">{person}</span>
+              <span className="block truncate text-xs text-muted-foreground">
+                {account?.email ?? 'Demo mode'}
+              </span>
             </span>
           )}
         </div>

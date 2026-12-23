@@ -39,3 +39,5 @@ jobs:
           NOTIFICATION_TO: dummy-recipient@example.test
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
+      # Rebuilds the app in signed-in mode against a local stand-in for Supabase.
+      - run: pnpm test:live

@@ -17,7 +17,7 @@ export default function NotFound() {
           </Button>
         }
       >
-        The address may be old, or the demo was reset.
+        The address may be old, or the record was removed.
       </EmptyState>
     </main>
   )

@@ -57,7 +57,7 @@ export function LibraryView({ kind }: { kind: ItemKind }) {
         }
       />
       {openId && !open && (
-        <Notice tone="warning">That {config.noun} was deleted or the demo was reset.</Notice>
+        <Notice tone="warning">That {config.noun} was not found. It may have been deleted.</Notice>
       )}
       <div className="flex flex-wrap gap-3">
         <SearchField

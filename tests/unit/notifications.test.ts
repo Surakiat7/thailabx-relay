@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { providerName } from '@/config/providers'
-import { parseDemoEnv } from '@/config/env-schema'
+import { parseEnv } from '@/config/env-schema'
 import { routeFromHash } from '@/config/routes'
 import { recommend } from '@/domain/advisor'
 import { renderEmail } from '@/domain/email-template'
@@ -169,8 +169,11 @@ describe('preferences and templates', () => {
 
 describe('configuration', () => {
   it('defaults to a preview demo and exposes nothing else', () => {
-    expect(parseDemoEnv({})).toEqual({ emailMode: 'preview', emailWarning: null })
-    const parsed = parseDemoEnv({
+    expect(parseEnv({})).toEqual({
+      capabilities: { mode: 'demo', emailMode: 'preview', emailWarning: null },
+      supabase: null,
+    })
+    const { capabilities: parsed } = parseEnv({
       EMAIL_MODE: 'resend',
       RESEND_API_KEY: 'dummy-secret',
       NOTIFICATION_TO: 'dummy@example.test',
@@ -179,9 +182,24 @@ describe('configuration', () => {
     expect(parsed.emailWarning).toContain('EMAIL_MODE=resend')
     expect(JSON.stringify(parsed)).not.toMatch(/dummy/)
   })
-  it('refuses modes that do not exist yet', () => {
-    expect(() => parseDemoEnv({ NEXT_PUBLIC_RELAY_MODE: 'supabase' })).toThrow(/not built yet/)
-    expect(() => parseDemoEnv({ NEXT_PUBLIC_RELAY_MODE: 'live' })).toThrow(/must be demo/)
+  it('opens Supabase only with a complete, safe configuration', () => {
+    const complete = {
+      NEXT_PUBLIC_RELAY_MODE: 'supabase',
+      APP_ORIGIN: 'https://relay.example.test',
+      NEXT_PUBLIC_SUPABASE_URL: 'https://project.example.test',
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_test',
+    }
+    expect(parseEnv(complete).supabase?.appOrigin).toBe('https://relay.example.test')
+    expect(JSON.stringify(parseEnv(complete).capabilities)).not.toContain('sb_publishable')
+    expect(() => parseEnv({ NEXT_PUBLIC_RELAY_MODE: 'live' })).toThrow(/demo or supabase/)
+    for (const [name, value] of [
+      ['APP_ORIGIN', ''],
+      ['APP_ORIGIN', 'http://relay.example.test'],
+      ['NEXT_PUBLIC_SUPABASE_URL', 'https://project.example.test/rest'],
+      ['NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY', 'sb_secret_test'],
+    ] as const) {
+      expect(() => parseEnv({ ...complete, [name]: value })).toThrow(name)
+    }
   })
   it('maps only known preview fragments', () => {
     expect(routeFromHash('#factory/video/Workflow')).toBe('/factories/video/workflow')

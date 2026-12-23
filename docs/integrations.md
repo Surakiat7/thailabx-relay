@@ -1,18 +1,33 @@
-# Future integrations
+# Integrations
 
-Nothing on this page is built. Each item needs separate approval.
+Sign-in and storage are built. The rest of this page is a plan, and each item needs separate approval.
 
-## Supabase
+## Supabase sign-in and storage
 
-- Add a repository that implements `WorkspaceRepository`, then allow `NEXT_PUBLIC_RELAY_MODE=supabase`. That value stops the build today.
-- Turn on Row Level Security for every table. Check workspace membership in each policy.
-- Save a change, its notification and its email outbox row in one transaction.
+`NEXT_PUBLIC_RELAY_MODE` picks the mode when the app is built. `demo` needs no other setting. `supabase` needs these:
 
-## Google sign-in
+| Name                                   | Value                                                        |
+| -------------------------------------- | ------------------------------------------------------------ |
+| `NEXT_PUBLIC_RELAY_MODE`               | `supabase`                                                   |
+| `APP_ORIGIN`                           | The site's own address, such as `https://relay.thailabx.com` |
+| `NEXT_PUBLIC_SUPABASE_URL`             | Project URL                                                  |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Publishable key. Secret and service keys are refused.        |
 
-- Use Supabase Auth with the callback in [infrastructure-setup.md](infrastructure-setup.md).
-- After sign-in, accept only internal return paths from an allowlist.
-- Signing in to Relay does not give access to Claude, ChatGPT or Gemini accounts.
+Set up a new Supabase project in this order:
+
+1. Run each file in `supabase/migrations` in the SQL Editor.
+2. Allow each person. Do not commit addresses.
+
+   ```sql
+   insert into private.allowed_members (email) values ('person@example.com');
+   ```
+
+3. Add `<APP_ORIGIN>/auth/callback` to the redirect URLs in Supabase Auth.
+4. Set the four values above and build again.
+
+Only allowed people with a confirmed address can read or write. Each person gets one private workspace. To remove someone's access, delete their row from `private.allowed_members`. Their data stays.
+
+Signing in to Relay does not give access to Claude, ChatGPT or Gemini accounts.
 
 ## Resend
 

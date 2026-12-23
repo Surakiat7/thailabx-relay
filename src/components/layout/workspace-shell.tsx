@@ -4,7 +4,6 @@ import { MenuIcon, SearchIcon } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useState, type ReactNode } from 'react'
-import { DemoBadge } from '@/components/shared/status-badge'
 import { Button } from '@/components/ui/button'
 import { SheetContent } from '@/components/shared/overlays'
 import { Sheet, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
@@ -14,6 +13,7 @@ import { NotificationBell } from '@/features/notifications/notification-bell'
 import { GlobalSearch } from '@/features/search/global-search'
 import { cn } from '@/lib/utils'
 import { useWorkspace } from '@/state/workspace-provider'
+import { SaveStatus } from './save-status'
 import { SidebarContent } from './sidebar'
 
 const names: Record<string, string> = {
@@ -139,7 +139,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
                 Ctrl K
               </kbd>
             </Button>
-            <DemoBadge />
+            <SaveStatus />
             <NotificationBell />
           </div>
         </header>
